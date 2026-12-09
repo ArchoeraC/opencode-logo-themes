@@ -2,6 +2,14 @@
   "version": 1,
   "themes": [
     {
+      "name": "cyrene",
+      "title": "CYRENE",
+      "subtitle": "昔涟 · Cyrene",
+      "color": "#FF9FC7",
+      "file": "themes/cyrene.tsx",
+      "sha256": "ec54acf6efe1e3040b749482836a043c02b3b900409149b0d3979c2c2b10d162"
+    },
+    {
       "name": "firefly",
       "title": "FIREFLY",
       "subtitle": "ホタル · Firefly",
