@@ -6,42 +6,48 @@
       "title": "FOCALORS",
       "subtitle": "Furina de Fontaine",
       "color": "#8FD4FF",
-      "file": "themes/furina.tsx"
+      "file": "themes/furina.tsx",
+      "sha256": "fc9b5c8595cd9013789b9a6df347586a11a3eaedf7346e6881827a3ab4ad0967"
     },
     {
       "name": "kipfel",
       "title": "KIPFEL",
       "subtitle": "小可颂",
       "color": "#C08552",
-      "file": "themes/kipfel.tsx"
+      "file": "themes/kipfel.tsx",
+      "sha256": "4d75d1e7ce74d85324c9a717bd78c2eaceac5f5d223c21986189afd37047bd13"
     },
     {
       "name": "mahiro",
       "title": "MAHIRO",
       "subtitle": "Mahiro Oyama",
       "color": "#FFB3D1",
-      "file": "themes/mahiro.tsx"
+      "file": "themes/mahiro.tsx",
+      "sha256": "16412d4e13175653838405459653ed52949535a4e2d7f7553475b484f3bda7df"
     },
     {
       "name": "miku",
       "title": "MIKU",
       "subtitle": "Hatsune Miku",
       "color": "#39C5BB",
-      "file": "themes/miku.tsx"
+      "file": "themes/miku.tsx",
+      "sha256": "1b70c6d853936422ee9a1dd51b2e38bae253b7b67568cb391d4d2b6d10404d6b"
     },
     {
       "name": "mtf",
       "title": "MTF",
       "subtitle": "Trans Woman",
       "color": "#A8D8FF",
-      "file": "themes/mtf.tsx"
+      "file": "themes/mtf.tsx",
+      "sha256": "e56e696ca87eb128a49423f49777cfe5917e37ec8916b210b7a7ce293e169fcb"
     },
     {
       "name": "neko",
       "title": "NEKO",
       "subtitle": "catnya.cn",
       "color": "#FF9ECD",
-      "file": "themes/neko.tsx"
+      "file": "themes/neko.tsx",
+      "sha256": "bb57a4f460428ebc5ae2da0eb727b85311cea67ce15fc8915f1c0a3b860ad0d0"
     }
   ]
 }
