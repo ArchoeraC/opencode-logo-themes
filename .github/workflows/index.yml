@@ -1,0 +1,60 @@
+name: rebuild index
+
+on:
+  push:
+    paths:
+      - "themes/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Regenerate index.json
+        run: |
+          python3 - <<'PY'
+          import os, re, json, hashlib
+
+          out = []
+          for f in sorted(os.listdir("themes")):
+              if not f.endswith(".tsx"):
+                  continue
+              p = os.path.join("themes", f)
+              src = open(p, encoding="utf-8").read()
+
+              word = re.search(r'const WORD\s*=\s*"([^"]*)"', src)
+              sub = re.search(r'const SUBTITLE\s*=\s*"([^"]*)"', src)
+              color = re.search(r'const (?:MAIN|COLORS)\s*=\s*(?:\[)?"([^"]+)"', src)
+
+              out.append({
+                  "name": f[:-4],
+                  "title": word.group(1) if word else f[:-4].upper(),
+                  "subtitle": sub.group(1) if sub else "",
+                  "color": color.group(1) if color else "#FFFFFF",
+                  "file": "themes/" + f,
+                  "sha256": hashlib.sha256(open(p, "rb").read()).hexdigest(),
+              })
+
+          data = {"version": 1, "themes": out}
+          open("index.json", "w", encoding="utf-8").write(
+              json.dumps(data, ensure_ascii=False, indent=2)
+          )
+          print(f"generated {len(out)} themes")
+          PY
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          if git diff --staged --quiet; then
+            echo "index.json 无变化"
+          else
+            git commit -m "chore: rebuild index.json"
+            git push
+          fi
