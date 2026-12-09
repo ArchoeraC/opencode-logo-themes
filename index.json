@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "themes": [
+    {
+      "name": "furina",
+      "title": "FOCALORS",
+      "subtitle": "Furina de Fontaine",
+      "color": "#8FD4FF",
+      "file": "themes/furina.tsx"
+    },
+    {
+      "name": "kipfel",
+      "title": "KIPFEL",
+      "subtitle": "小可颂",
+      "color": "#C08552",
+      "file": "themes/kipfel.tsx"
+    },
+    {
+      "name": "mahiro",
+      "title": "MAHIRO",
+      "subtitle": "Mahiro Oyama",
+      "color": "#FFB3D1",
+      "file": "themes/mahiro.tsx"
+    },
+    {
+      "name": "miku",
+      "title": "MIKU",
+      "subtitle": "Hatsune Miku",
+      "color": "#39C5BB",
+      "file": "themes/miku.tsx"
+    },
+    {
+      "name": "mtf",
+      "title": "MTF",
+      "subtitle": "Trans Woman",
+      "color": "#A8D8FF",
+      "file": "themes/mtf.tsx"
+    },
+    {
+      "name": "neko",
+      "title": "NEKO",
+      "subtitle": "catnya.cn",
+      "color": "#FF9ECD",
+      "file": "themes/neko.tsx"
+    }
+  ]
+}
