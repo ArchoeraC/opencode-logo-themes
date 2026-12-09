@@ -2,6 +2,14 @@
   "version": 1,
   "themes": [
     {
+      "name": "firefly",
+      "title": "FIREFLY",
+      "subtitle": "ホタル · Firefly",
+      "color": "#3BE38C",
+      "file": "themes/firefly.tsx",
+      "sha256": "c18c693332a7dfb2769138836e39035606b8d49581f68d9699f0949177782e57"
+    },
+    {
       "name": "furina",
       "title": "FOCALORS",
       "subtitle": "Furina de Fontaine",
