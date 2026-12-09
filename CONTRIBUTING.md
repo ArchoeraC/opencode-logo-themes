@@ -1,155 +1,3 @@
-# opencode-logo-themes
-
-[opencode](https://opencode.ai) TUI 首页 Logo 的主题仓库，配合 `custom-logo` 插件使用。
-把首页的 `opencode` 字样换成自定义方块字与配色，支持一键从本仓库同步新主题。
-
-> ⚠️ 仅支持 **opencode 1.x**。2.x 的 TUI 重写后移除了 `home_logo` 插槽，无法替换首页 Logo。
-
-## 效果
-
-```
-█████ █   █ █████ █   █
-██    ██ ██   █   █   █
-████  █ █ █   █   █   █
-██    █   █   █   █   █
-██    █   █ █████ █   █
-
-      ───── Hatsune Miku ─────
-
-           ♪  39  ♪
-```
-
-## 主题列表
-
-| 名字 | 大字 | 副标题 | 主色 |
-|---|---|---|---|
-| `furina` | FOCALORS | Furina de Fontaine | `#8FD4FF` |
-| `kipfel` | KIPFEL | 小可颂 | `#C08552` |
-| `mahiro` | MAHIRO | Mahiro Oyama | `#FFB3D1` |
-| `miku` | MIKU | Hatsune Miku | `#39C5BB` |
-| `mtf` | MTF | Trans Woman | `#A8D8FF` |
-| `neko` | NEKO | catnya.cn | `#FF9ECD` |
-
-## 安装
-
-### 1. 放置插件
-
-```
-~/.config/opencode/plugins/custom-logo/
-```
-
-目录内至少包含：`package.json`、`common.tsx`、`tui.tsx`。
-
-### 2. 注册插件
-
-`~/.config/opencode/tui.json`：
-
-```json
-{
-  "$schema": "https://opencode.ai/tui.json",
-  "plugin": ["./plugins/custom-logo"]
-}
-```
-
-> 已有其它插件时，只往 `plugin` 数组追加 `"./plugins/custom-logo"`，不要覆盖原有内容。
-
-### 3. 同步主题
-
-重启 opencode 后执行：
-
-```
-/logo-sync
-```
-
-同步进度显示在首页 logo 下方，完成后即可使用。
-
-## 使用
-
-| 操作 | 效果 |
-|---|---|
-| `/logo` | 打开主题菜单（选择已安装主题 / 从仓库同步） |
-| `/logo-sync` | 直接从仓库同步全部主题 |
-| `/logo-next` | 顺序切换到下一套 |
-| `Ctrl+Shift+L` | 同上，快捷键 |
-
-切换结果写入插件目录的 `.current`，下次启动沿用。
-
-## 目录结构
-
-```
-.
-├── index.json            # 主题清单（插件读取，CI 自动生成）
-├── themes/               # 主题源码，一个文件一套效果
-│   ├── furina.tsx
-│   ├── kipfel.tsx
-│   ├── mahiro.tsx
-│   ├── miku.tsx
-│   ├── mtf.tsx
-│   └── neko.tsx
-├── CONTRIBUTING.md       # 编写与提交指南
-└── .github/workflows/    # 自动重建 index.json
-```
-
-## 添加主题
-
-1. 在 `themes/` 下新建 `demo.tsx`
-2. 从现有主题复制一份当模板，修改这 5 行：
-
-```tsx
-const WORD = "新名字"        // 仅支持 A-Z 0-9 空格
-const SUBTITLE = "副标题"    // 可中文
-const MAIN = "#39C5BB"       // 大字颜色
-const SOFT = "#CFF7F5"       // 副标题颜色
-const LINE = "#1F7A75"       // 装饰线颜色
-```
-
-3. 确保最后一行是 `export default HomeLogo`
-4. 提交后 GitHub Actions 自动更新 `index.json`
-
-完整规范（逐行注释的模板、新手只需改哪 5 行、提交自检清单）见 CONTRIBUTING.md。
-
-## index.json
-
-供插件读取的主题清单，由 CI 依据 `themes/*.tsx` 自动生成：
-
-```json
-{
-  "version": 1,
-  "themes": [
-    {
-      "name": "miku",
-      "title": "MIKU",
-      "subtitle": "Hatsune Miku",
-      "color": "#39C5BB",
-      "file": "themes/miku.tsx",
-      "sha256": "…"
-    }
-  ]
-}
-```
-
-- `sha256` 用于完整性校验，下载后比对不一致则拒绝安装
-- 请勿手改，下次 CI 运行会覆盖
-
-## 常见问题
-
-**同步后首页没变化？**
-需回到首页（不在会话中）才能看到；提示「已是最新」说明主题已安装。
-
-**提示 sha256 不匹配？**
-仓库文件被修改但 index.json 未重建，去 Actions 手动运行一次 rebuild index。
-
-**提示 主题文件返回 404？**
-index.json 中的 file 路径与真实路径不一致，检查大小写。
-
-**菜单打不开？**
-部分 1.x 版本缺少对话框 API。此时用 /logo-sync 同步，再用 /logo-next 或 Ctrl+Shift+L 切换。
-
-**升级到 2.x 后失效？**
-2.x 移除了 home_logo 插槽。可在 opencode.jsonc 中设置 "autoupdate": false 锁定 1.x。
-
-
-
 # 贡献指南
 
 本仓库收录 opencode TUI 首页 Logo 插件 custom-logo 的主题，
@@ -158,13 +6,15 @@ index.json 中的 file 路径与真实路径不一致，检查大小写。
 > ⚠️ 仅支持 opencode 1.x。2.x 的 TUI 重写后移除了 home_logo 插槽，
 > 无法替换首页 Logo（官方 issue #51916）。
 
+主题列表、安装方式与命令用法见 [README.md](./README.md)。
+
 ---
 
-# 第一部分 · 主题文件编写指南
+## 第一部分 · 主题文件编写指南
 
 一个主题 = 一个 .tsx 文件 = 一个函数组件，返回终端排版树。
 
-## 1. 最小可运行模板
+### 1. 最小可运行模板
 
 ```tsx
 /** @jsxImportSource @opentui/solid */
@@ -227,7 +77,7 @@ export default HomeLogo
 // ↑ 固定结尾：自动扫描靠这一行识别主题，改名或删掉都会导致主题不显示
 ```
 
-### 三个硬性要求
+#### 三个硬性要求
 
 1. 第一行必须是 /** @jsxImportSource @opentui/solid */
 2. 必须 export default 一个函数组件（名字习惯叫 HomeLogo）
@@ -235,7 +85,7 @@ export default HomeLogo
 
 ---
 
-## 1.5 新手只需要改这些（其它都别动）
+### 1.5 新手只需要改这些（其它都别动）
 
 如果你只是想做一套「换字 + 换色」的主题，只改下面 5 行就够了：
 
@@ -247,7 +97,7 @@ export default HomeLogo
 | const SOFT | "#CFF7F5" | 副标题颜色 | 主色提亮 40% 左右（浅色） |
 | const LINE | "#1F7A75" | 两侧装饰线颜色 | 主色压暗 30% 左右（深色） |
 
-### 还可以顺手改的小地方（可选）
+#### 还可以顺手改的小地方（可选）
 
 | 想改什么 | 改哪里 | 注意 |
 |---|---|---|
@@ -256,7 +106,7 @@ export default HomeLogo
 | 不要副标题 | 删掉整个 <box flexDirection="row" gap={1}>…</box> 和它前面的空行 | 别把外层 box 也删了 |
 | 加一行小彩蛋 | 底部空行前加 <text fg="#FF9ECD">{"♪ 39 ♪"}</text> | 含 < > 的文字要写成字符串 |
 
-### 绝对不要动的部分（动了会坏）
+#### 绝对不要动的部分（动了会坏）
 
 | 位置 | 原因 |
 |---|---|
@@ -266,13 +116,13 @@ export default HomeLogo
 | 最后一行 export default HomeLogo | 自动扫描靠它识别 |
 | 最外层那两个 box 的 flexDirection | 布局骨架，改错会变成一坨横排 |
 
-### 改坏了怎么快速回退
+#### 改坏了怎么快速回退
 
 - 网页编辑：提交前点 Preview 看一眼；改坏了去 History 找上一次提交恢复
 - 本地：直接复制一份现成主题（如 furina.tsx）当模板最稳妥
 - 插件端：删掉坏文件重启即可，其它主题不受影响（加载失败只会跳过该文件）
 
-### 想进阶再往下看
+#### 想进阶再往下看
 
 - 逐字母不同色 → 第 5 节
 - 自动对齐的字符边框 → 第 6 节
@@ -280,7 +130,7 @@ export default HomeLogo
 
 ---
 
-## 2. 可用的元素只有两个
+### 2. 可用的元素只有两个
 
 | 元素 | 作用 | 说明 |
 |---|---|---|
@@ -289,9 +139,9 @@ export default HomeLogo
 
 终端里没有图片、圆角、阴影，一切皆字符。
 
-## 3. 常用属性
+### 3. 常用属性
 
-### box
+#### box
 
 | 属性 | 取值 | 作用 |
 |---|---|---|
@@ -303,7 +153,7 @@ export default HomeLogo
 | width / height | 数字或 "100%" | 尺寸 |
 | backgroundColor | "#RRGGBB" | 背景色 |
 
-### text
+#### text
 
 | 属性 | 取值 | 作用 |
 |---|---|---|
@@ -313,7 +163,7 @@ export default HomeLogo
 | italic | 同上 | 斜体 |
 | underline | 同上 | 下划线 |
 
-## 4. 方块大字：renderWord()
+### 4. 方块大字：renderWord()
 
 common.tsx 导出的工具：
 
@@ -343,7 +193,7 @@ renderWord(word: string): string[]
 
 超过 10 个字母建议拆成「大字 + 副标题」。
 
-## 5. 逐字母不同色（进阶）
+### 5. 逐字母不同色（进阶）
 
 renderWord() 一行一个 text，整行只能同色。要每个字母不同色，需要直接取 GLYPHS 并按行横排：
 
@@ -363,7 +213,7 @@ const COLORS = ["#A8D8FF", "#FFFFFF", "#FFC8DE"] as const
 ))}
 ```
 
-## 6. 排版套路
+### 6. 排版套路
 
 | 想要 | 写法 |
 |---|---|
@@ -373,7 +223,7 @@ const COLORS = ["#A8D8FF", "#FFFFFF", "#FFC8DE"] as const
 | 字符边框 | 用 "─".repeat(n) 或 "╭────╮" 画 |
 | 跟随宿主主题色 | 用参数 _p.theme.primary、_p.theme.textMuted 等 |
 
-### 自动对齐的边框
+#### 自动对齐的边框
 
 ```tsx
 const rows = renderWord(WORD)
@@ -388,7 +238,7 @@ const bottom = "╰" + "─".repeat(width + 2) + "╯"
 
 换单词时边框自动跟着变宽，不用手数格子。
 
-## 7. JSX 转义对照
+### 7. JSX 转义对照
 
 | 想显示 | 写法 | 说明 |
 |---|---|---|
@@ -400,7 +250,7 @@ const bottom = "╰" + "─".repeat(width + 2) + "╯"
 
 口诀：文字里出现 <、\、{，就用 {"..."} 包起来。
 
-## 8. 不要做的事
+### 8. 不要做的事
 
 | 禁止 | 原因 |
 |---|---|
@@ -410,7 +260,7 @@ const bottom = "╰" + "─".repeat(width + 2) + "╯"
 | 改掉 export default HomeLogo 这一行 | 自动扫描靠它识别主题 |
 | 文件名带空格或中文 | 文件名就是命令名 /logo-xxx |
 
-## 9. 调试
+### 9. 调试
 
 加载失败会打印 [custom-logo] 加载 xxx.tsx 失败: ...，排查命令：
 
@@ -422,9 +272,9 @@ tail -n 50 $(ls -t ~/.local/share/opencode/log/*.log | head -1)
 
 ---
 
-# 第二部分 · 提交注意事项
+## 第二部分 · 提交注意事项
 
-## 1. 文件放哪、怎么命名
+### 1. 文件放哪、怎么命名
 
 themes/<name>.tsx
 
@@ -435,7 +285,7 @@ themes/<name>.tsx
 | 名字唯一 | 重名会互相覆盖 |
 | 必须是 .tsx | .ts / .txt 不会被扫描 |
 
-## 2. 不要手动改 index.json
+### 2. 不要手动改 index.json
 
 index.json 由 GitHub Actions 在 themes/** 变更后自动重建，包含：
 
@@ -450,7 +300,7 @@ index.json 由 GitHub Actions 在 themes/** 变更后自动重建，包含：
 - 若写了 sha256，必须与文件字节完全匹配（否则插件拒绝安装）
 - 不确定时不要写 sha256，插件会自动跳过校验
 
-## 3. 元数据怎么被提取（影响菜单显示）
+### 3. 元数据怎么被提取（影响菜单显示）
 
 | 字段 | 来源 | 提取失败时 |
 |---|---|---|
@@ -461,7 +311,7 @@ index.json 由 GitHub Actions 在 themes/** 变更后自动重建，包含：
 
 建议保持这几个常量名不变，否则菜单里的显示信息会退化。
 
-## 4. 提交前自检清单
+### 4. 提交前自检清单
 
 - [ ] 文件位于 themes/ 下，扩展名 .tsx
 - [ ] 第一行是 /** @jsxImportSource @opentui/solid */
@@ -473,15 +323,15 @@ index.json 由 GitHub Actions 在 themes/** 变更后自动重建，包含：
 - [ ] 中文副标题保存后无乱码
 - [ ] 未提交 .current、.random、node_modules、编辑器临时文件
 
-## 5. 提交方式
+### 5. 提交方式
 
-### 网页
+#### 网页
 
 1. Add file → Create new file
 2. 文件名填 themes/<name>.tsx
 3. 粘贴内容 → Commit changes
 
-### 本地
+#### 本地
 
 ```bash
 git add themes/<name>.tsx
@@ -491,43 +341,43 @@ git push
 
 提交后去 Actions 确认 rebuild index 变绿，并检查 index.json 已自动更新。
 
-## 6. 修改已有主题
+### 6. 修改已有主题
 
 - 直接编辑对应 themes/*.tsx，不要新建文件
 - 若改了 WORD / SUBTITLE / 主色，CI 会自动同步到 index.json
 - 用户端需重新同步；若本地已有同名文件，同步会被跳过，需先删除本地副本再拉取
 
-## 7. 删除主题
+### 7. 删除主题
 
 - 删除 themes/<name>.tsx
 - 提交后 CI 会把它从 index.json 移除
 - 用户端已安装的副本不会被自动删除
 
-## 8. PR 描述建议
+### 8. PR 描述建议
 
 ```
-### 主题信息
+#### 主题信息
 - 名称：<name>
 - 大字：<WORD>
 - 副标题：<SUBTITLE>
 - 主色：<#RRGGBB>
 
-### 截图
+#### 截图
 （贴一张首页效果图，可选但很有帮助）
 
-### 自检
+#### 自检
 - [ ] 已通过上方自检清单
 - [ ] 本地实测 /logo-<name> 显示正常
 ```
 
-## 9. 安全提醒
+### 9. 安全提醒
 
 主题是 .tsx 代码，安装即执行。请只提交可读、无网络请求、无文件系统访问的主题；
 拒绝混淆代码与来路不明的主题。
 
 ---
 
-## 附：兼容性
+### 附：兼容性
 
 | opencode 版本 | 状态 |
 |---|---|
