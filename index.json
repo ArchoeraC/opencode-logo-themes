@@ -34,6 +34,14 @@
       "sha256": "4d75d1e7ce74d85324c9a717bd78c2eaceac5f5d223c21986189afd37047bd13"
     },
     {
+      "name": "luotianyi",
+      "title": "LUO TIANYI",
+      "subtitle": "洛天依 · ルオ・テンイ",
+      "color": "#66CCFF",
+      "file": "themes/luotianyi.tsx",
+      "sha256": "d1051f9f9026785804e8ae7b4a053d90b60471f85b8c1758ac292593fdcd4735"
+    },
+    {
       "name": "mahiro",
       "title": "MAHIRO",
       "subtitle": "Mahiro Oyama",
